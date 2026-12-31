@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATEIS â€” Sistem Informasi Eksekutif Tembakau Madura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="frontend/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <!-- HALAMAN LOGIN -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-emblem">M</div>
+        <div>
+          <h1>MATEIS</h1>
+          <p>Madura Tobacco Executive Information System</p>
+        </div>
+      </div>
+      <div class="login-subtitle">
+        Sistem Informasi Eksekutif Monitoring Produksi &amp; Kualitas Tembakau Madura â€” Kelompok Tani Kabupaten Pamekasan
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div class="form-group">
+          <label for="login-username">Nama Pengguna (Username)</label>
+          <input type="text" id="login-username" placeholder="Masukkan username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-login">Masuk ke Sistem</button>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-title">Akun Demonstrasi <span class="badge badge-simulasi">SIMULASI</span></div>
+        <p class="demo-hint">Klik salah satu akun di bawah untuk mengisi kredensial simulasi:</p>
+        <div class="demo-buttons">
+          <button type="button" class="btn btn-outline btn-sm demo-fill" data-user="admin" data-pass="admin123">
+            Admin (admin)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm demo-fill" data-user="ketua" data-pass="ketua123">
+            Ketua Kelompok (ketua)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm demo-fill" data-user="petani1" data-pass="petani123">
+            Petani (petani1)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHELL APLIKASI UTAMA -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar no-print">
+      <div class="sidebar-header">
+        <div class="brand-emblem small">M</div>
+        <div class="brand-text">
+          <span class="brand-name">MATEIS</span>
+          <span class="brand-region">Kab. Pamekasan</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">&#9635;</span>
+          <span>Dashboard EIS</span>
+        </button>
+        <button class="nav-item" data-page="petani">
+          <span class="nav-icon">&#9823;</span>
+          <span>Data Petani</span>
+        </button>
+        <button class="nav-item" data-page="lahan">
+          <span class="nav-icon">&#9783;</span>
+          <span>Data Lahan</span>
+        </button>
+        <button class="nav-item" data-page="produksi">
+          <span class="nav-icon">&#9878;</span>
+          <span>Data Produksi</span>
+        </button>
+        <button class="nav-item" data-page="kualitas">
+          <span class="nav-icon">&#9733;</span>
+          <span>Kualitas Tembakau</span>
+        </button>
+        <button class="nav-item" data-page="analisis">
+          <span class="nav-icon">&#9636;</span>
+          <span>Analisis Perbandingan</span>
+        </button>
+        <button class="nav-item" data-page="laporan">
+          <span class="nav-icon">&#9113;</span>
+          <span>Laporan &amp; Ekspor PDF</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sim-note">
+          <span class="badge badge-simulasi">SIMULASI</span>
+          <span>Data awal bertanda SIMULASI untuk demonstrasi sistem.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- OVERLAY MOBILE -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden no-print"></div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-wrapper">
+      <!-- NAVBAR -->
+      <header class="navbar no-print">
+        <div class="navbar-left">
+          <button id="btn-toggle-sidebar" class="icon-btn" aria-label="Buka Menu">&#9776;</button>
+          <div>
+            <h2 id="page-title">Dashboard Eksekutif</h2>
+            <p id="page-subtitle" class="page-subtitle">Ringkasan monitoring produksi &amp; kualitas tembakau Madura</p>
+          </div>
+        </div>
+        <div class="navbar-right">
+          <div class="user-pill">
+            <div class="user-info">
+              <span id="nav-user-name" class="user-name">-</span>
+              <span id="nav-user-role" class="role-badge">-</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn btn-danger-outline btn-sm">Keluar</button>
+        </div>
+      </header>
+
+      <!-- AREA KONTEN HALAMAN -->
+      <main id="main-content" class="main-content">
+        <!-- Diisi secara dinamis oleh app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL FORM CRUD -->
+  <div id="modal-backdrop" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Judul Modal</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script src="frontend/js/demo-backend.js"></script>
+  <script src="frontend/js/api.js"></script>
+  <script src="frontend/js/charts.js"></script>
+  <script src="frontend/js/pdf.js"></script>
+  <script src="frontend/js/app.js"></script>
+</body>
+</html>
+

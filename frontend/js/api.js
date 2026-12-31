@@ -26,6 +26,13 @@ const Api = (() => {
     localStorage.removeItem(USER_KEY);
   }
 
+  function isStaticDemoHost() {
+    return (
+      window.location.hostname.endsWith("github.io") ||
+      window.location.protocol === "file:"
+    );
+  }
+
   async function request(path, options = {}) {
     const headers = {
       "Content-Type": "application/json",
@@ -34,6 +41,18 @@ const Api = (() => {
     const token = getToken();
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    if (isStaticDemoHost() && window.DemoBackend) {
+      try {
+        return await window.DemoBackend.handle(path, { ...options, headers });
+      } catch (err) {
+        if (err.message && err.message.includes("Sesi tidak valid") && !path.includes("/auth/login")) {
+          clearSession();
+          window.dispatchEvent(new CustomEvent("mateis:unauthorized"));
+        }
+        throw err;
+      }
     }
 
     const res = await fetch(path, {
