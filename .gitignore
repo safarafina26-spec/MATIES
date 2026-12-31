@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+*.log
+
+# Local backup copies
+* - Copy/
